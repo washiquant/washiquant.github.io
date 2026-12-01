@@ -7,16 +7,18 @@ node_modules/
 dist/
 dist-zip/
 build/
+_site/
 
 # Ambientes Virtuais do Python
 .venv/
 venv/
 ENV/
+__pycache__/
+*.py[cod]
 
-# Arquivos da IDE (JetBrains / PyCharm / WebStorm)
+# IDEs & Editores (Visual Studio, JetBrains, VS Code)
+.vs/
 .idea/
-
-# Arquivos da IDE (VS Code)
 .vscode/
 *.suo
 *.ntvs*
@@ -24,10 +26,16 @@ ENV/
 *.sln
 *.sw?
 
+# Arquivos temporários e de sistema
+*.tmp
+*.temp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
 # Logs e variáveis de ambiente
 *.log
 .env
 .env.local
-.vs/
-
-.vs/

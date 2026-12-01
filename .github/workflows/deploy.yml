@@ -1,0 +1,35 @@
+name: Deploy Static Portfolio to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "github-pages-deploy"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare static root bundle
+        run: |
+          mkdir -p _site
+          cp index.html favicon.svg profile.jpg _site/
+          cp -r assets _site/
+          touch _site/.nojekyll
+
+      - name: Deploy static site to gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: _site
+          branch: gh-pages
+          clean: true
